@@ -31,6 +31,10 @@
    Order is automatic too: newest first, then latest update.
    Pictures should be 760 x 400 (other shapes get trimmed).
    To hide a game, delete its block.
+
+   STUDENT HUB ONLY: games in HUB_ONLY_TEXT at the bottom of this file
+   show on the students' games hub but NOT on the ALT projects homepage
+   (the homepage only reads GAMES_TEXT). Same block format.
    ============================================================ */
 
 /* COPY THIS BLOCK:
@@ -322,5 +326,23 @@ image: images/peiron.webp
 color: #D4271F
 added: 2026-10-31
 updated: 2026-10-31
+
+`;
+
+/* ============================================================
+   STUDENT HUB ONLY - these show on the games hub, not on /home.
+   ============================================================ */
+window.HUB_ONLY_TEXT = `
+
+name: クリスマス ボード
+english: Christmas Board
+type: えいご
+about: クリスマスの ボード！ アドベントカレンダーを あけて、ツリーを かざろう。ゲームも いっぱい！
+summary: A Christmas-only cork board: advent calendar unlocks tree decorations, ABC Winterbells, ugly sweater designer, word search and crossword.
+learn: クリスマスの ことば、 ABC、 英語の ことば
+link: https://nagasakimark.github.io/christmasboard/
+image: images/christmasboard.webp
+added: 2026-12-03
+updated: 2026-12-03
 
 `;

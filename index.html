@@ -499,7 +499,7 @@
     }
     return out;
   }
-  const GAMES = parseGames(window.GAMES_TEXT);
+  const GAMES = parseGames(window.GAMES_TEXT).concat(parseGames(window.HUB_ONLY_TEXT)); // HUB_ONLY_TEXT: not on /home
   GAMES.forEach((g, i) => {
     g.auto = !g.color; if (!g.color) g.color = CATS[g.cat].color;
     g.isNew = !!g.created && daysAgo(g.created) <= NEW_DAYS;
