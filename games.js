@@ -54,6 +54,30 @@ updated: 2026-11-01
 
 window.GAMES_TEXT = `
 
+name: スーパー・イングリッシュ・フィッシング
+english: Super English Fishing
+type: えいご
+about: おだいに あう 英語を 書いて、 ふかい 海の 生きものを つろう！
+summary: Krillion-style daily game: name a word that fits each of 5 questions. Rarer answers sink the hook deeper and catch a bigger sea animal.
+learn: えいたんご、 つづり
+link: https://nagasakimark.github.io/englishfishing/
+altlink: https://nagasakimark.github.io/englishfishing/?teacher
+image: images/englishfishing.webp
+added: 2026-12-11
+updated: 2026-12-11
+
+name: ことばソリティア
+english: Word Solitaire
+type: えいご
+about: ことばカードを なかまに わけて、 ぜんぶ そろえよう！
+summary: Solitaire with word cards: sort English words into their categories within a limited number of moves, level by level.
+learn: えいたんご、 なかまわけ
+link: https://nagasakimark.github.io/wordsolitaire/
+altlink: https://nagasakimark.github.io/wordsolitaire/?teacher
+image: images/wordsolitaire.webp
+added: 2026-12-11
+updated: 2026-12-11
+
 name: わたしの はくぶつかん
 english: My Museum
 type: せかい
