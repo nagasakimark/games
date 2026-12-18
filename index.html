@@ -454,7 +454,10 @@
   </div>
 </footer>
 
-<script src="/games/games.js"></script>
+<script>
+  /* Match /home so a cached list doesn't hide newly added games. */
+  document.write('<script src="/games/games.js?v=' + Date.now() + '"><\/script>');
+</script>
 <script>
   /* Games come from games.js (window.GAMES_TEXT). Edit that file, not this one. */
   const KNOWN = {
