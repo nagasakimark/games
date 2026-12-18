@@ -54,17 +54,6 @@ updated: 2026-11-01
 
 window.GAMES_TEXT = `
 
-name: エイゴノーツ
-english: Eigonauts
-type: えいご
-about: ペンギンが 空を とぶ！？ 英語で ものを 出したり 変えたりして、こまっている 人を 助けよう！ 自由に あそんでも いいよ！
-summary: Help characters solve puzzles by typing English nouns to create things and adjectives to change them. In sandbox mode, try your own wild combinations.
-learn: 英語の ものの 名前、ようすを 表す ことば、問題を とく 力
-link: https://nagasakimark.github.io/eigonauts/
-image: images/eigonauts.webp
-added: 2026-12-18
-updated: 2026-12-18
-
 name: スーパー・イングリッシュ・フィッシング
 english: Super English Fishing
 type: えいご
