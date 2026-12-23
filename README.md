@@ -18,6 +18,8 @@ image: images/hop.webp
 
 - `name`, `link` and `image` are required; everything else is optional.
 - `image` can be a full web address or a file you put in `images/`. Any shape works. Small WebP files load fastest (squoosh.app converts a picture in a few clicks).
+- `goal`, `how` (Japanese) and `goalen`, `howen` (English) fill the ⓘ panel: what the game is for and how it teaches it. One line each.
+- Games in `HIDDEN_TEXT` at the bottom of the file are not shown. Preview them with `?hidden` on the end of the address.
 - `type`: えいご, せかい or タイピング. Write a new word and a new category button appears.
 - `created:` and `updated:` (year-month-day, like 2026-10-31) put the game in order automatically. Games made in the last 14 days come first with NEW!, then the rest by latest update, with UPDATE! for 14 days after an update. Just change `updated:` when you improve a game.
 - `new: yes` forces a NEW! badge.

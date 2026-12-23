@@ -151,12 +151,14 @@
   .games-head{display:flex;align-items:baseline;justify-content:space-between}
   .grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;margin-top:18px}
   .card{
-    position:relative;display:flex;flex-direction:column;
+    position:relative;display:flex;
     background:#fff;border-radius:20px;overflow:hidden;
     box-shadow:var(--card-shadow);
     transition:transform .2s cubic-bezier(.3,1.4,.5,1), box-shadow .2s;
   }
   .card[hidden]{display:none}
+  .card-link{flex:1;min-width:0;display:flex;flex-direction:column;border-radius:20px}
+  .card-link:focus-visible{outline-offset:-4px}
   .card:hover{transform:translateY(-6px);box-shadow:var(--card-shadow-hover)}
   .thumb{position:relative;aspect-ratio:760/400;overflow:hidden;background:var(--c)}
   .thumb img{width:100%;height:100%;object-fit:cover;transition:transform .35s}
@@ -176,7 +178,7 @@
   @keyframes wob{50%{transform:rotate(-3deg) scale(1.08)}}
   .new-badge.upd,.hero-new.upd{background:var(--green);color:#fff}
   .hero-new{background:var(--yellow);color:var(--ink);border-radius:999px;padding:1px 8px;margin-left:4px;font-weight:900}
-  .card:hover .hover-play,.card:focus-visible .hover-play{transform:scale(1);opacity:1}
+  .card:hover .hover-play,.card-link:focus-visible .hover-play{transform:scale(1);opacity:1}
   .card-body{padding:14px 16px 16px;display:flex;flex-direction:column;flex:1;border-top:5px solid var(--c)}
   .card .cat{display:inline-flex;align-items:center;gap:4px;font-size:12.5px;font-weight:900;color:var(--tc);margin-bottom:3px}
   .card .cat svg{width:16px;height:16px}
@@ -265,7 +267,7 @@
   /* cards: entrance, press, image fade-in, always-visible play on touch */
   .card{animation:cardIn .55s cubic-bezier(.2,.8,.3,1) backwards;animation-delay:calc(var(--n,0) * 55ms)}
   @keyframes cardIn{from{opacity:0;transform:translateY(18px) scale(.96)}to{opacity:1;transform:none}}
-  .card:active{transform:translateY(-2px) scale(.985)}
+  .card:has(.card-link:active){transform:translateY(-2px) scale(.985)}
   .thumb img{opacity:0;transition:opacity .4s, transform .35s}
   .thumb img.ld{opacity:1}
   .thumb.err{display:grid;place-items:center;text-align:center;color:#fff;font-size:20px;font-weight:900;padding:12px}
@@ -278,6 +280,38 @@
     .thumb .hover-play{left:auto;top:auto;right:10px;bottom:10px;margin:0;width:46px;height:46px;transform:none;opacity:1;box-shadow:0 3px 0 var(--orange-dark)}
     .thumb .hover-play svg{width:18px;height:18px;margin-left:3px}
   }
+
+  /* info button on each card + the panel it opens */
+  .info-btn{position:absolute;top:0;right:0;z-index:2;width:50px;height:50px;display:grid;place-items:center;border-radius:50%}
+  .info-btn i{
+    width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:#fff;color:var(--blue);
+    box-shadow:0 2px 7px rgba(20,30,70,.4);transition:transform .2s cubic-bezier(.3,1.6,.5,1), background .15s, color .15s;
+  }
+  .info-btn svg{width:18px;height:18px}
+  .info-btn:hover i{transform:scale(1.14);background:var(--blue);color:#fff}
+  .info-btn:active i{transform:scale(.92)}
+  .info-btn:focus-visible{outline-offset:-5px;border-radius:50%}
+  .info{
+    width:min(640px,calc(100vw - 28px));max-height:calc(100vh - 28px);max-height:calc(100dvh - 28px);
+    padding:0;border:0;border-radius:24px;overflow:hidden;background:#fff;color:var(--ink);box-shadow:0 24px 60px rgba(16,30,80,.4);
+  }
+  .info[open]{display:flex;flex-direction:column;animation:rise .28s cubic-bezier(.2,.8,.3,1)}
+  .info::backdrop{background:rgba(18,32,84,.6)}
+  .info-head{flex:none;display:flex;align-items:center;gap:12px;background:var(--c);color:#fff;padding:14px 14px 14px 22px}
+  .info-head > div:first-child{flex:1;min-width:0}
+  .info-head h2{word-break:keep-all;overflow-wrap:anywhere;margin:0;font-size:23px;font-weight:900;line-height:1.25}
+  .info-head p{margin:2px 0 0;font-size:14px;font-weight:800}
+  .lang{flex:none;display:flex;background:rgba(0,0,0,.24);border-radius:999px;padding:3px}
+  .lang button{min-width:44px;height:38px;border-radius:999px;font-size:14px;font-weight:900;color:#fff}
+  .lang button[aria-pressed="true"]{background:#fff;color:var(--ink)}
+  .info-close{flex:none;width:44px;height:44px;border-radius:50%;display:grid;place-items:center}
+  .info-close:hover{background:rgba(0,0,0,.18)}
+  .info-close svg{width:24px;height:24px}
+  .info-body{overflow:auto;overscroll-behavior:contain;padding:20px 24px 26px}
+  .info-body h3{margin:0 0 6px;font-size:16px;font-weight:900;color:var(--blue)}
+  .info-body p{margin:0;font-size:16.5px;font-weight:500;line-height:1.8}
+  .info-body p + h3{margin-top:20px}
+  .info-body:lang(en) p{line-height:1.6}
 
   /* back to top */
   .to-top{
@@ -331,6 +365,9 @@
     .bubble .bl{font-size:13px}
     .grid{grid-template-columns:1fr}
     .section-title{font-size:22px}
+    .info-head{padding-left:18px;gap:8px}
+    .info-head h2{font-size:19px}
+    .info-body{padding:18px 18px 24px}
   }
   /* Chromebook window (short screen) */
   @media (min-width:861px) and (max-height:720px){
@@ -441,6 +478,17 @@
   </section>
 </main>
 
+<dialog class="info" id="info" aria-labelledby="infoTitle">
+  <div class="info-head">
+    <div><h2 id="infoTitle"></h2><p id="infoSub"></p></div>
+    <div class="lang" id="infoLang" role="group" aria-label="ことば / Language">
+      <button type="button" data-l="ja" aria-label="日本語">JP</button><button type="button" data-l="en" aria-label="English">EN</button>
+    </div>
+    <button class="info-close" id="infoClose" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  </div>
+  <div class="info-body" id="infoBody" tabindex="0"></div>
+</dialog>
+
 <button class="to-top" id="toTop" type="button" aria-label="うえに もどる"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 15l7-7 7 7"/></svg></button>
 
 <footer>
@@ -497,12 +545,14 @@
         url: f.link, img: /^(https?:)?\/\//.test(f.image) ? f.image : "/games/" + f.image.replace(/^\.?\//, ""),
         cat: categoryFor(f.type),
         created: parseDate(f.added || f.created), updated: parseDate(f.updated),
+        info: { ja: [f.goal, f.how], en: [f.goalen, f.howen] },
         color: /^#[0-9a-f]{3,8}$/i.test(f.color || "") ? f.color : null,
       });
     }
     return out;
   }
-  const GAMES = parseGames(window.GAMES_TEXT).concat(parseGames(window.HUB_ONLY_TEXT)); // HUB_ONLY_TEXT: not on /home
+  const GAMES = parseGames(window.GAMES_TEXT).concat(parseGames(window.HUB_ONLY_TEXT)) // HUB_ONLY_TEXT: not on /home
+    .concat(new URLSearchParams(location.search).has("hidden") ? parseGames(window.HIDDEN_TEXT) : []); // unreleased games: only with ?hidden
   GAMES.forEach((g, i) => {
     g.auto = !g.color; if (!g.color) g.color = CATS[g.cat].color;
     g.isNew = !!g.created && daysAgo(g.created) <= NEW_DAYS;
@@ -578,7 +628,8 @@
   $("grid").innerHTML = GAMES.map((g, i) => {
     const c = CATS[g.cat];
     return `
-    <a class="card" href="${esc(g.url)}" data-cat="${esc(g.cat)}" data-i="${i}" style="--c:${g.color};--n:${i}" aria-label="${esc(g.ja)}${g.en ? "（" + esc(g.en) + "）" : ""}">
+    <div class="card" data-cat="${esc(g.cat)}" data-i="${i}" style="--c:${g.color};--n:${i}">
+    <a class="card-link" href="${esc(g.url)}" aria-label="${esc(g.ja)}${g.en ? "（" + esc(g.en) + "）" : ""}">
       <div class="thumb"><img src="${esc(g.img)}" alt="" loading="lazy" width="760" height="400"><span class="hover-play">${PLAY}</span></div>
       <div class="card-body">
         <div class="catrow"><div class="cat" style="--tc:${c.color}">${use(c.custom ? "ic2-all" : c.icon.replace("ic-","ic2-"))}${esc(c.label)}</div>${g.isNew ? '<span class="new-badge">NEW!</span>' : g.isUpd ? '<span class="new-badge upd">UPDATE!</span>' : ""}</div>
@@ -587,7 +638,34 @@
         ${g.desc ? `<p class="jp">${esc(g.desc)}</p>` : `<p></p>`}
         ${g.learn.length ? `<div class="meta"><span class="lb">まなべる</span><span class="jp">${g.learn.map(esc).join("、")}</span></div>` : ""}
       </div>
-    </a>`;}).join("");
+    </a>
+    ${g.info.ja[0] || g.info.en[0] ? `<button class="info-btn" type="button" aria-haspopup="dialog" aria-label="${esc(g.ja)}：ねらいと 学び方"><i><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="5" r="2.6" fill="currentColor"/><path d="M12 11v9" stroke="currentColor" stroke-width="4.4" stroke-linecap="round"/></svg></i></button>` : ""}
+    </div>`;}).join("");
+
+  /* ---------- Info panel: what the game is for and how it teaches it ---------- */
+  const INFO_WORDS = { ja: ["このゲームのねらい", "どのように学ぶか", "とじる"], en: ["What it's for", "How it teaches", "Close"] };
+  const info = $("info");
+  let infoGame = null;
+  function showInfo(lang){
+    const g = infoGame, w = INFO_WORDS[lang], text = g.info[lang][0] ? g.info[lang] : g.info[lang === "ja" ? "en" : "ja"];
+    info.lang = $("infoBody").lang = lang;
+    info.style.setProperty("--c", g.color);
+    $("infoTitle").textContent = lang === "ja" ? g.ja : g.en || g.ja;
+    $("infoSub").textContent = lang === "ja" ? g.en : g.ja;
+    $("infoBody").innerHTML = text.map((t, k) => t ? `<h3>${w[k]}</h3><p>${esc(t)}</p>` : "").join("");
+    $("infoBody").scrollTop = 0;
+    $("infoClose").setAttribute("aria-label", w[2]);
+    $("infoLang").querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", b.dataset.l === lang));
+  }
+  $("grid").addEventListener("click", e => {
+    const b = e.target.closest(".info-btn"); if (!b) return;
+    infoGame = GAMES[+b.closest(".card").dataset.i];
+    showInfo("ja"); // always opens in Japanese
+    info.showModal();
+  });
+  $("infoLang").addEventListener("click", e => { const b = e.target.closest("button"); if (b) showInfo(b.dataset.l); });
+  $("infoClose").addEventListener("click", () => info.close());
+  info.addEventListener("click", e => { if (e.target === info) info.close(); }); // tap outside the panel
 
   /* pictures fade in when ready; a broken picture falls back to a coloured tile with the name */
   document.querySelectorAll(".thumb img").forEach(im => {
@@ -673,7 +751,7 @@
   }, { passive:true });
   /* arrow keys */
   addEventListener("keydown", e => {
-    if (e.target.closest("input,textarea,select") || e.altKey || e.ctrlKey || e.metaKey) return;
+    if (info.open || e.target.closest("input,textarea,select") || e.altKey || e.ctrlKey || e.metaKey) return;
     if (e.key === "ArrowLeft") show(cur - 1); else if (e.key === "ArrowRight") show(cur + 1);
   });
   show(0);
